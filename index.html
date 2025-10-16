@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11 Meses Juntos ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Contenedor principal -->
+    <div class="container">
+        <!-- Sección de bienvenida -->
+        <section class="welcome-section active" id="section1">
+            <div class="heart-animation">
+                <div class="heart"></div>
+            </div>
+            <h1 class="title fade-in">11 Meses Juntos</h1>
+            <p class="subtitle fade-in-delay">Te Amo Jazmin <br> Atte Chay</p> 
+            <button class="btn-start" onclick="nextSection(2)">Click Amor ❤️</button>
+        </section>
+
+        <!-- Sección de contador -->
+        <section class="section" id="section2">
+            <h2 class="section-title">Este es el tiempo que llevamos juntos, pero es un error porque deberia aparecer un infinito... Te Amo❤️</h2>
+           <div class="counter-grid">
+    <div class="counter-item">
+        <div class="counter-number" id="months">0</div>
+        <div class="counter-label">Meses</div>
+    </div>
+    <div class="counter-item">
+        <div class="counter-number" id="days">0</div>
+        <div class="counter-label">Días</div>
+    </div>
+    <div class="counter-item">
+        <div class="counter-number" id="hours">0</div>
+        <div class="counter-label">Horas</div>
+    </div>
+    <div class="counter-item">
+        <div class="counter-number" id="minutes">0</div>
+        <div class="counter-label">Minutos</div>
+    </div>
+    <!-- El de segundos lo agrega automáticamente el script -->
+</div>
+
+            <button class="btn-next" onclick="nextSection(4)">Continuar →</button>
+        </section>
+
+        <!-- Sección de mensajes de amor -->
+        <section class="section" id="section4">
+            <h2 class="section-title">Con amorrr❤️ Te Ama Chay</h2>
+            <div class="messages-container">
+                <!-- Rosa animada -->
+                <div class="rose-container">
+                    <div class="rose-stem">
+                        <div class="rose-leaf"></div>
+                        <div class="rose-leaf"></div>
+                    </div>
+                    <div class="rose-flower">
+                        <div class="rose-petal"></div>
+                        <div class="rose-petal"></div>
+                        <div class="rose-petal"></div>
+                        <div class="rose-petal"></div>
+                        <div class="rose-petal"></div>
+                        <div class="rose-center"></div>
+                    </div>
+                </div>
+                <!-- Mensajes -->
+                <div class="messages-grid" id="messagesContainer">
+                    <!-- Los mensajes se generarán dinámicamente -->
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextSection(5)">Continuar →</button>
+        </section>
+
+        <!-- Sección de carta de amor -->
+        <section class="section" id="section5">
+            <h2 class="section-title">Una Carta Para Ti</h2>
+            <div class="letter-container">
+                <div class="letter">
+                    <p class="letter-text">
+                        Mi amor, Mi vida, Mi chiquita, Mi niña...
+                    </p>
+                    <p class="letter-text">
+                        Pues ya son 11 meses que han pasado desde que comenzamos este hermoso viaje juntos, y cada día a tu lado ha sido un regalo mi bb. 
+                        Felicidadess amorr, porque estas en mi vida en mi corazón en mi mente, y tambien feliz yo por estar en el tuyo.
+                    </p>
+                    <p class="letter-text">
+                        Gracias por llenar mis días de alegría, por estar en los momentos buenos y en los difíciles, por hacerme feliz, por darme amor, por tu cariño, tu aprecio y mucho mass. Eres mi persona favorita, mi compañera, mi amor, mi vida.
+                    </p>
+                    <p class="letter-text">
+                        Estos 11 meses han sido los mejores... y pues amor realmente quiero seguir a tu lado siempre, te tengo mucho amor, me gusta pasarla contigo son mis mejores momentos, el amor que te tengo es un amor mas allá, algo increible algo genial porque pues eres tuuu, es contigo, tu eres la respnsable, la protagonista de esto y la unica que amo...En realidad Te amo más de lo que las palabras 
+                        pueden expresar.
+                    </p>
+                    <p class="letter-signature">
+                        Con todo mi amor Chay❤️
+                    </p>
+                </div>
+            </div>
+            <button class="btn-next" onclick="nextSection(6)">Continuar →</button>
+        </section>
+
+        <!-- Sección final -->
+        <section class="section" id="section6">
+            <div class="final-animation">
+                <div class="floating-hearts" id="floatingHearts"></div>
+                <h2 class="final-title">¡Felices 11 Meses Mi Vida!</h2>
+                <p class="final-message">Que vengan muchos más juntos... Te Amooo</p>
+                <div class="final-heart">❤️</div>
+                <button class="btn-restart" onclick="restart()">Volver al inicio</button>
+            </div>
+        </section>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+

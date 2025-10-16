@@ -1,0 +1,812 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #ff9a9e 50%, #fad0c4 75%, #ffecd2 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Partículas de fondo */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 182, 193, 0.4));
+    border-radius: 50%;
+    animation: float 15s infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(50px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Contenedor principal */
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+
+/* Secciones */
+.section {
+    display: none;
+    min-height: 100vh;
+    padding: 40px 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.section.active {
+    display: flex;
+}
+
+.welcome-section {
+    display: none;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.welcome-section.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animación del corazón */
+.heart-animation {
+    margin-bottom: 40px;
+    filter: drop-shadow(0 10px 30px rgba(255, 107, 157, 0.5));
+}
+
+.heart {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+    position: relative;
+    transform: rotate(-45deg);
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart::before {
+    top: -60px;
+    left: 0;
+}
+
+.heart::after {
+    left: 60px;
+    top: 0;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotate(-45deg) scale(1);
+    }
+    25% {
+        transform: rotate(-45deg) scale(1.15);
+    }
+    50% {
+        transform: rotate(-45deg) scale(1);
+    }
+    75% {
+        transform: rotate(-45deg) scale(1.08);
+    }
+}
+
+/* Títulos */
+.title {
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, #c06c84, #6c5b7b, #355c7d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #6c5b7b;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.section-title {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #c06c84, #6c5b7b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 60px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.fade-in {
+    animation: fadeInText 1.5s ease-in-out;
+}
+
+.fade-in-delay {
+    animation: fadeInText 1.5s ease-in-out 0.5s backwards;
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botones */
+.btn-start, .btn-next, .btn-restart {
+    padding: 18px 60px;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, #ff6b9d, #c06c84);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 35px rgba(192, 108, 132, 0.4);
+    font-weight: 600;
+    margin-top: 30px;
+    font-family: 'Georgia', serif;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-start::before, .btn-next::before, .btn-restart::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-start:hover::before, .btn-next:hover::before, .btn-restart:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-start:hover, .btn-next:hover, .btn-restart:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(192, 108, 132, 0.6);
+}
+
+/* Contador */
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 35px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.counter-item {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    border: 3px solid rgba(192, 108, 132, 0.3);
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(192, 108, 132, 0.2);
+}
+
+.counter-item:hover {
+    transform: translateY(-15px) scale(1.05);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 50px rgba(192, 108, 132, 0.4);
+    border-color: #c06c84;
+}
+
+.counter-number {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #ff6b9d, #c06c84);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.counter-label {
+    font-size: 1.1rem;
+    color: #6c5b7b;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+/* Razones */
+.reasons-container {
+    max-width: 950px;
+    width: 100%;
+}
+
+.reason-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    border-left: 6px solid #ff6b9d;
+    transition: all 0.4s ease;
+    animation: slideIn 0.6s ease-out backwards;
+    box-shadow: 0 8px 25px rgba(192, 108, 132, 0.2);
+}
+
+.reason-card:hover {
+    transform: translateX(15px);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 15px 40px rgba(192, 108, 132, 0.35);
+    border-left-color: #c06c84;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.reason-number {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #ff6b9d, #c06c84);
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 45px;
+    font-weight: 700;
+    margin-right: 20px;
+    box-shadow: 0 5px 15px rgba(192, 108, 132, 0.4);
+}
+
+.reason-text {
+    display: inline;
+    font-size: 1.25rem;
+    color: #6c5b7b;
+    vertical-align: middle;
+    font-weight: 500;
+}
+
+/* Mensajes de amor con rosa */
+.messages-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Rosa animada en CSS */
+.rose-container {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    margin: 0 auto 50px;
+    animation: roseGrow 2s ease-out;
+}
+
+@keyframes roseGrow {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Tallo de la rosa */
+.rose-stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 250px;
+    background: linear-gradient(to bottom, #2d5016, #4a7c2c);
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+}
+
+/* Hojas de la rosa */
+.rose-leaf {
+    position: absolute;
+    width: 60px;
+    height: 30px;
+    background: linear-gradient(135deg, #4a7c2c, #6ba83d);
+    border-radius: 0 50% 50% 0;
+    box-shadow: 0 3px 10px rgba(74, 124, 44, 0.4);
+}
+
+.rose-leaf:nth-child(1) {
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-70px) rotate(-45deg);
+    animation: leafSway 3s ease-in-out infinite;
+}
+
+.rose-leaf:nth-child(2) {
+    bottom: 100px;
+    right: 50%;
+    transform: translateX(70px) rotate(45deg) scaleX(-1);
+    animation: leafSway 3s ease-in-out infinite 0.5s;
+}
+
+@keyframes leafSway {
+    0%, 100% { transform: translateX(-70px) rotate(-45deg); }
+    50% { transform: translateX(-75px) rotate(-50deg); }
+}
+
+/* Flor de la rosa */
+.rose-flower {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+}
+
+/* Pétalos de la rosa */
+.rose-petal {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff4d7d 50%, #c06c84 100%);
+    border-radius: 50% 50% 50% 0;
+    box-shadow: 0 5px 20px rgba(255, 107, 157, 0.5);
+    transform-origin: bottom left;
+    animation: petalBloom 1.5s ease-out backwards;
+}
+
+@keyframes petalBloom {
+    from {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(var(--rotation));
+        opacity: 1;
+    }
+}
+
+.rose-petal:nth-child(1) {
+    --rotation: 0deg;
+    top: 20px;
+    left: 50%;
+    transform: rotate(0deg) translateX(-30px);
+    animation-delay: 0.2s;
+}
+
+.rose-petal:nth-child(2) {
+    --rotation: 72deg;
+    top: 20px;
+    left: 50%;
+    transform: rotate(72deg) translateX(-30px);
+    animation-delay: 0.4s;
+}
+
+.rose-petal:nth-child(3) {
+    --rotation: 144deg;
+    top: 20px;
+    left: 50%;
+    transform: rotate(144deg) translateX(-30px);
+    animation-delay: 0.6s;
+}
+
+.rose-petal:nth-child(4) {
+    --rotation: 216deg;
+    top: 20px;
+    left: 50%;
+    transform: rotate(216deg) translateX(-30px);
+    animation-delay: 0.8s;
+}
+
+.rose-petal:nth-child(5) {
+    --rotation: 288deg;
+    top: 20px;
+    left: 50%;
+    transform: rotate(288deg) translateX(-30px);
+    animation-delay: 1s;
+}
+
+/* Centro de la rosa */
+.rose-center {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ff4d7d, #c06c84);
+    border-radius: 50%;
+    box-shadow: 0 3px 15px rgba(192, 108, 132, 0.6);
+    animation: centerPulse 2s ease-in-out infinite;
+}
+
+@keyframes centerPulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+}
+
+/* Tarjetas de mensajes */
+.messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    width: 100%;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 25px;
+    border: 3px solid rgba(192, 108, 132, 0.3);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.6s ease-out backwards;
+    box-shadow: 0 10px 30px rgba(192, 108, 132, 0.2);
+}
+
+.message-card::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 15px;
+    font-size: 7rem;
+    color: rgba(192, 108, 132, 0.15);
+    font-family: Georgia, serif;
+}
+
+.message-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 25px 60px rgba(192, 108, 132, 0.4);
+    border-color: #ff6b9d;
+}
+
+.message-icon {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+    display: block;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.message-text {
+    font-size: 1.3rem;
+    color: #6c5b7b;
+    line-height: 1.9;
+    font-style: italic;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+}
+
+.message-author {
+    font-size: 1rem;
+    color: #c06c84;
+    text-align: right;
+    margin-top: 20px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* Carta de amor */
+.letter-container {
+    max-width: 850px;
+    width: 100%;
+}
+
+.letter {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px;
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(192, 108, 132, 0.3);
+    position: relative;
+    border: 3px solid rgba(192, 108, 132, 0.2);
+}
+
+.letter::before {
+    content: "❤️";
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 2.5rem;
+    opacity: 0.2;
+    animation: heartFloat 3s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.letter-text {
+    font-size: 1.3rem;
+    line-height: 2;
+    color: #6c5b7b;
+    margin-bottom: 25px;
+    text-align: justify;
+    font-weight: 400;
+}
+
+.letter-signature {
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, #ff6b9d, #c06c84);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: right;
+    margin-top: 35px;
+    font-style: italic;
+    font-weight: 700;
+}
+
+/* Sección final */
+.final-animation {
+    text-align: center;
+    position: relative;
+}
+
+.floating-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: floatHeart 4s infinite;
+    opacity: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-600px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.final-title {
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, #ff6b9d, #c06c84, #6c5b7b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.final-message {
+    font-size: 2rem;
+    color: #6c5b7b;
+    margin-bottom: 35px;
+    font-style: italic;
+}
+
+.final-heart {
+    font-size: 7rem;
+    margin: 35px 0;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 10px 30px rgba(255, 107, 157, 0.5));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .messages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .rose-container {
+        transform: scale(0.8);
+    }
+    
+    .letter {
+        padding: 35px;
+    }
+    
+    .letter-text {
+        font-size: 1.1rem;
+    }
+    
+    .final-title {
+        font-size: 2.8rem;
+    }
+    
+    .final-message {
+        font-size: 1.5rem;
+    }
+}
+
+/* Sección del contador */
+#section2 {
+    text-align: center;
+    padding: 60px 20px;
+    color: #fff; /* o el color que prefieras */
+}
+
+/* Título */
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Contenedor del contador */
+.counter-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* separación entre los bloques */
+    flex-wrap: wrap;
+}
+
+/* Cada bloque (meses, días, horas, etc.) */
+.counter-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Números grandes */
+.counter-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffb6c1; /* rosa suave, puedes cambiarlo */
+    text-shadow: 0 2px 10px rgba(255, 182, 193, 0.4);
+}
+
+/* Etiquetas debajo de los números */
+.counter-label {
+    margin-top: 5px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    color: #000000;
+    opacity: 0.9;
+}
+
+/* Botón de continuar */
+.btn-next {
+    margin-top: 40px;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #ff6f91, #ff9671);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-next:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 150, 150, 0.6);
+}
